@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business plan semplificato · Immobiltrade</title>
+<meta name="theme-color" content="#1d2b44">
+<link rel="stylesheet" href="stile.css">
+<script>if (/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent) && !/[?&]pc\b/.test(location.search)) location.replace("mobile/");</script>
+</head>
+<body class="computer">
+<header class="testata"><div class="testata-in">
+  <img src="logo.png" alt="Immobiltrade">
+  <div><h1>Business plan semplificato</h1><p>Capire in un minuto se un'operazione può funzionare</p></div>
+</div></header>
+<main>
+<p class="intro">Scrivi i numeri dell'immobile: il conto si aggiorna mentre scrivi. Poi crea il PDF e mandalo a Immobiltrade (WhatsApp, email…). I dati restano solo su questo computer.</p>
+<div class="wrap">
+  <div class="col" id="sx">
+    <div class="blocco">
+      <div class="campo affianco">
+        <label for="f_titolo">Nome dell'operazione</label>
+        <input class="testo" id="f_titolo" autocomplete="off" placeholder="es. Torino - Via Roma 12">
+      </div>
+      <div class="campo affianco">
+        <label for="f_nome">Il tuo nome</label>
+        <input class="testo" id="f_nome" autocomplete="name" placeholder="chi segnala l'operazione (facoltativo)">
+      </div>
+    </div>
+
+    <div class="titolo-blocco">I numeri</div>
+    <div class="blocco">
+      <div class="campo affianco">
+        <label for="f_prezzo">Prezzo di acquisto</label>
+        <div class="num"><input id="f_prezzo" inputmode="decimal" autocomplete="off" placeholder="es. 285"><span class="unita">mila €</span></div>
+        <span class="nota">In migliaia: 285 = 285.000 €.</span>
+      </div>
+      <div class="campo affianco">
+        <label for="f_mq">Mq commerciali</label>
+        <div class="num"><input id="f_mq" inputmode="decimal" autocomplete="off" placeholder="es. 120"><span class="unita">mq</span>
+          <button class="piu" id="piu" aria-expanded="false" aria-controls="dettaglio">+ dettaglio</button></div>
+        <span class="nota" id="mq_coeff" hidden></span>
+        <div class="dettaglio" id="dettaglio" hidden></div>
+      </div>
+      <div class="campo affianco">
+        <label for="f_vendita">Prezzo di rivendita al mq</label>
+        <div class="num"><input id="f_vendita" inputmode="decimal" autocomplete="off" placeholder="es. 4.200"><span class="unita">€/mq</span></div>
+        <span class="nota">A quanto si rivende al mq, dopo la ristrutturazione.</span>
+      </div>
+      <div class="campo affianco">
+        <label for="f_lavori">Costo ristrutturazione al mq</label>
+        <div class="num"><input id="f_lavori" inputmode="decimal" autocomplete="off" placeholder="1.725"><span class="unita">€/mq</span></div>
+        <span class="nota">Tutto compreso. Se lo lasci vuoto vale 1.725 €/mq. Senza il dettaglio delle superfici si conta sui mq commerciali meno il 10% (mq netti).</span>
+      </div>
+      <div class="campo affianco">
+        <label for="f_extra">Eventuali spese extra</label>
+        <div class="num"><input id="f_extra" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unita">€</span></div>
+        <input class="testo" id="f_extra_descr" autocomplete="off" placeholder="descrizione (es. bonifica amianto)" style="grid-column:2">
+      </div>
+    </div>
+    <div class="pdf-box"><div class="azioni"><button class="grande pdf" id="pdf-scarica">Scarica il PDF</button><button class="secondario pdf" id="pdf-condividi">Condividi il PDF…</button><button class="secondario" id="nuovo">Nuovo calcolo</button></div><span class="nota" id="n_pdf"></span></div>
+  </div>
+
+  <div class="col">
+    <div class="esito" id="esito">
+      <div class="esito-riga">
+        <span class="sem" id="e-sem"></span>
+        <span class="esito-roi" id="e-roi">–</span>
+        <span class="esito-utile" id="e-utile"></span>
+        <button class="aiuto" id="e-aiuto" aria-pressed="false" aria-label="Come si calcola il ROI" hidden>?</button>
+      </div>
+      <div class="spiega" id="e-spiega" hidden></div>
+      <div class="esito-det" id="esito-det"></div>
+    </div>
+    
+    <p class="avviso">Stima indicativa con i valori standard del business plan Immobiltrade (durata 24 mesi, costo finanziamento 10% all'anno, provvigioni 3% in acquisto e 2% in vendita, professionisti e imprevisti in percentuale sulla ristrutturazione). Non è un'offerta: i numeri vanno verificati da Immobiltrade.</p>
+  </div>
+</div>
+</main>
+<p class="piede">Immobiltrade · <a href="mobile/">versione per il telefono</a></p>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="calcolo.js"></script>
+<script src="ui.js"></script>
+</body></html>
