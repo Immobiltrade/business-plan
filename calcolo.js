@@ -44,7 +44,7 @@ function calcola(v, rx = 1, lx = 1) {
     : r.mq_lavori * g("lavori_mq")) * lx;
   r.ristrutturazione = r.lavori_ditte * (1 + g("ricarico_edil") / 100);
   r.ricarico_edil = r.ristrutturazione - r.lavori_ditte;
-  r.notaio = r.acquisto ? (r.acquisto + r.due_diligence) * 0.09 + 3000 : 0;
+  r.notaio = r.acquisto ? r.acquisto * 0.09 + 3000 : 0;
   r.architetto = r.lavori_ditte * g("architetto_pct") / 100;
   r.imprevisti = r.lavori_ditte * 0.05;
   r.prov_acquisto = r.acquisto * g("prov_acq_pct") / 100;
@@ -106,7 +106,7 @@ function prezzoDa(r, v, obiettivo) {
   const oneri = p.kFin !== null ? obiettivo * p.kFin / (1 + p.kFin) : p.oneriPieni + (p.c !== null ? Math.max(obiettivo - p.pieni, 0) * p.c : 0);
   const base = CFG.righe.filter(x => x[0] !== "oneri_fin").reduce((s, x) => s + r[x[0]], 0);
   const resto = base - r.acquisto - r.notaio - r.prov_acquisto;
-  return (obiettivo - oneri - resto - r.due_diligence * 0.09 - 3000) / (1.09 + pct);
+  return (obiettivo - oneri - resto - 3000) / (1.09 + pct);
 }
 
 // ---------- dalla visita ai campi del business plan (stessi nomi di immo/bp.py: così l'app li legge senza ricopiare)
@@ -192,7 +192,7 @@ function conto(d) {
   // prezzo massimo: costi totali = ricavi / (1 + ROI), di cui gli oneri sono il 10% degli altri costi
   const altri = r.ricavi / (1 + ROI_OBIETTIVO / 100) / (1 + ONERI_PCT / 100 * v.mesi / 12);
   const resto = r.costi - r.oneri_fin - r.acquisto - r.notaio - r.prov_acquisto;
-  r.prezzo_max = (altri - resto - r.due_diligence * 0.09 - 3000) / (1.09 + v.prov_acq_pct / 100);
+  r.prezzo_max = (altri - resto - 3000) / (1.09 + v.prov_acq_pct / 100);
   r.v = v;
   return r;
 }
@@ -221,7 +221,7 @@ function vociConto(r) {  // [voce, euro, spiegazione]: le stesse nel riquadro de
     ["Ricavi", r.ricavi, v.superfici.length ? spiegaSup(v.superfici, "vendita_mq") : `${fmt(r.mq_rif, r.mq_rif % 1 ? 1 : 0)} mq × ${fmt(v.vendita_mq)} €/mq`],
     ["Acquisto", r.acquisto],
     ["Due diligence", r.due_diligence, "cifra standard"],
-    ["Notaio + imposte", r.notaio, "(acquisto + due diligence) × 9% + 3.000 €"],
+    ["Notaio + imposte", r.notaio, "acquisto × 9% + 3.000 €"],
     ["Costo ristrutturazione", r.ristrutturazione, `${v.superfici.length ? spiegaSup(v.superfici, "lavori_mq") : `${n1(r.mq_lavori)} mq netti (commerciali −${v.mq_netti_pct}%) × ${fmt(lavoriMq(r.v))} €/mq`} + ricarico Edilenergetica ${v.ricarico_edil}%`],
     ["Professionisti", r.architetto, `${v.architetto_pct}% dei lavori delle ditte`],
     ["Costo finanziamento", r.oneri_fin, `${ONERI_PCT}% all'anno degli altri costi × ${v.mesi} mesi`],
@@ -241,7 +241,7 @@ function comeVoci(r, d, x = "×") {
   return {
     "Ricavi": `${v.superfici.length ? sup("vendita_mq") : `${mq} mq ${x} ${fmt(v.vendita_mq)} €/mq`} = ${euro(r.ricavi)}`,
     "Due diligence": std,
-    "Notaio + imposte": `(acquisto ${euro(r.acquisto)} + due diligence ${euro(r.due_diligence)}) ${x} 9% + 3.000 € = ${euro(r.notaio)}`,
+    "Notaio + imposte": `acquisto ${euro(r.acquisto)} ${x} 9% + 3.000 € = ${euro(r.notaio)}`,
     "Costo ristrutturazione": `${v.superfici.length ? sup("lavori_mq") : `${n1(r.mq_lavori)} mq netti (${mq} mq commerciali − ${v.mq_netti_pct}%) ${x} ${fmt(lavoriMq(d))} €/mq`} = ${euro(r.lavori_ditte)} di lavori delle ditte, + ricarico Edilenergetica ${v.ricarico_edil}% (${euro(r.ricarico_edil)}) = ${euro(r.ristrutturazione)}`,
     "Professionisti": `${v.architetto_pct}% dei lavori delle ditte ${euro(r.lavori_ditte)} (senza ricarico) = ${euro(r.architetto)}`,
     "Costo finanziamento": `${ONERI_PCT}% all'anno del totale di tutti gli altri costi (${euro(altri)}) per ${v.mesi} mesi: ${euro(altri)} ${x} ${ONERI_PCT}% ${x} ${fmt(v.mesi / 12, v.mesi % 12 ? 1 : 0)} anni = ${euro(r.oneri_fin)}`,

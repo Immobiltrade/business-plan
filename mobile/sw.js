@@ -1,6 +1,6 @@
 // Tiene lo strumento nel telefono: si apre subito e funziona anche senza rete.
 // A ogni modifica del sito alzare CACHE (es. bp-v2), se no i telefoni tengono la copia vecchia.
-const CACHE = "bp-v2";
+const CACHE = "bp-v3";
 const FILE = ["./", "index.html", "manifest.webmanifest", "icona-180.png", "icona-192.png", "icona-512.png",
   "../stile.css", "../calcolo.js", "../ui.js", "../jspdf.umd.min.js", "../logo.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE.map(f => new Request(f, {cache: "reload"}))))); self.skipWaiting(); });
